@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<link rel="icon" type="image/svg+xml" href="/assets/erpnext/images/erpnext-logo.svg" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Trust ERP</title>
+</head>
+
+<body>
+	<div id="root"></div>
+	<script>
+		const None = ''
+		const False = false
+		const True = true
+		window._version_number = '{{ build_version }}'
+		window.frappe = {}
+		window.erpnext = {}
+		window.trustERP = {}
+		frappe.ready_events = []
+		frappe.ready = (fn) => {
+			frappe.ready_events.push(fn)
+		}
+		window.csrf_token = '{{ csrf_token }}'
+		trustERP.boot = JSON.parse({{ boot }})
+		trustERP.user_session = '{{ user_session }}'
+		trustERP.layout_direction = '{{ layout_direction }}'
+		trustERP.is_rtl = '{{ is_rtl }}'
+		trustERP.disable_signup = {{ disable_signup }}
+		frappe.boot = trustERP.boot
+		frappe.frappe_session_user = '{{ frappe_session_user }}'
+		frappe.csrf_token = '{{ csrf_token }}'
+		//dev
+		//frappe.boot = {}
+		//frappe.model = {}
+		//frappe.boot.lang = "en"
+		//__ = (x) => x
+		//frappe.model.sync = () => {}
+		//.csrf_token = "a45d5098dfe5f8682946bee706e664560e09be70b04a5bde53eb9494"
+		//
+	</script>
+	<script type="module" src="./src/main.tsx"></script>
+	{% for script in trusterp_include_js %} {{include_script(script)}} {% endfor %}
+	{% for sound in (sounds or []) %}
+	<audio preload="auto" id="sound_{{sound.name}}" volume={{sound.volume or 1}}>
+		<source src="{{ sound.src }}">
+		</source>
+	</audio>
+	{% endfor %}
+</body>
+
+</html>

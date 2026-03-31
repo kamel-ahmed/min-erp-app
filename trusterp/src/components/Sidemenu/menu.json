@@ -1,0 +1,31 @@
+[
+    {
+        "title": "home",
+        "icon": "H",
+        "path": "/"
+    },
+    {
+        "title": "acounting",
+        "icon": "A",
+        "account_child": [
+            {"child_name": "payables", "icon": "P","path": "/payables"},
+            {"child_name": "receivable", "icon": "R","path": "/receivable"},
+            {"child_name": "Financial","icon": "FR","path": "/financial-reports"}
+        ]
+    },
+    {
+        "title": "Buying",
+        "icon": "B",
+        "path": "/buying"
+    },
+    {
+        "title": "Selling",
+        "icon": "S",
+        "path": "/selling"
+    },
+    {
+        "title": "Stock",
+        "icon": "S",
+        "path": "/stock"
+    }
+]

@@ -1,0 +1,14 @@
+.DS_Store
+*.pyc
+*.egg-info
+*.swp
+tags
+node_modules
+__pycache__
+/mini_erp/yarn.lock
+/mini_erp/public/dist/*
+/mini_erp/public/trusterp/*
+/mini_erp/public/frontend/*
+/mini_erp/www/trusterp.html
+/mini_erp/www/frontend.html
+/trusterp/*.lock

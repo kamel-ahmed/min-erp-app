@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<link rel="icon" type="image/svg+xml" href="/assets/mini_erp/frontend/vite.svg" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+	<title>Trust ERP</title>
+</head>
+
+<body>
+	{% include "public/icons/timeless/icons.svg" %}
+	<div id="root"></div>
+	<script type="module">
+		import RefreshRunTime from "http://localhost:8080/@react-refresh";
+		RefreshRunTime.injectIntoGlobalHook(window);
+		window.$RefreshReg$ = () => { };
+		window.$RefreshSig$ = () => (type) => type;
+	</script>
+	<script>
+		const None = ''
+		const False = false
+		const True = true
+		window._version_number = "{{ build_version }}";
+		window.frappe = {};
+		window.erpnext = {}
+		window.baticApp = {};
+		frappe.ready_events = [];
+		frappe.ready = function (fn) {
+			frappe.ready_events.push(fn);
+		}
+		window.csrf_token = '{{ csrf_token }}';
+		frappe.boot = JSON.parse({{ boot }});
+		frappe.frappe_session_user = '{{frappe_session_user}}';
+		frappe.csrf = '{{ csrf_token }}';
+		frappe.csrf_token = '{{ csrf_token }}';
+	</script>
+
+	{% for script in trust_erp_scripts %} {{include_script(script)}} {% endfor %}
+	<script type="module" src="http://localhost:8080/src/main.tsx"></script>
+	{% for sound in sounds_list%}
+	<audio preload="auto" id="sound-{{ sound.name }}" volume={{ sound.volume or 1 }}>
+		<source src="{{ sound.src }}">
+		</source>
+	</audio>
+	{% endfor %}
+</body>
+
+</html>

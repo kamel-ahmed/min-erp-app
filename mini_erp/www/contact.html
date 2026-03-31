@@ -1,0 +1,133 @@
+{% extends "templates/web.html" %}
+
+
+{% block page_content %}
+<style>
+    label {
+        display: block;
+        margin-right: 10px;
+        text-align: start;
+        font-weight: bold;
+    }
+
+    input {
+        height: 30px !important;
+        box-shadow: 0.5px 0.5px 10px rgb(206, 206, 206);
+    }
+
+    select {
+        height: 30px !important;
+        box-shadow: 0.5px 0.5px 5px rgb(206, 206, 206);
+    }
+
+    button {
+
+        box-shadow: 0.5px 0.5px 10px rgb(206, 206, 206);
+    }
+</style>
+<div dir="rtl" class="contact-content ">
+    <h3 class="mt-0 text-center">تواصل معنا</h3>
+
+    <form class="pb-3">
+
+        <div class="row justify-content-center py-5  ">
+
+            <div class="col-md-5 pb-3 mx-3">
+                <label for="name" class="form-label ">الاسم</label>
+                <input type="name" class="form-control" id="name" required>
+            </div>
+
+            <div class="col-md-5 pb-3 mx-3">
+                <label for="email" class="form-label ">البريد الالكتروني</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+
+
+            {%set positions = ["صاحب العمل" , "مدير تنفيذي" , "المدير التقني" , "المدير المالي" , "مدير التشغيل" , "مدير
+            العناية بالعملاس" , "محاسب" , "مدير الموارد البشرية" , "مدير التسويق" , "مدير المشروع" ,"مدير
+            المبيعات","أخري"]
+            %}
+            <div class="col-md-5 pb-3 mx-3 text-center">
+                <label for="positions" class="form-label">المنصب</label>
+                <select id="positions" class="form-control" required>
+                    <option value="">ـــ الرجاء تحديد اختيار ـــ</option>
+                    {%for position in positions%}
+                    <option value="{{position}}">{{position}}</option>
+                    {%endfor%}
+                </select>
+            </div>
+
+            <div class="col-md-5 pb-3 mx-3 text-center">
+                <label for="phone-number" class="form-label">رقم الهاتف</label>
+                <input type="tel" class="form-control" id="phone-number">
+            </div>
+
+
+
+            <div class="col-md-5 pb-3 mx-3">
+                <label for="Facility" class="form-label"> اسم المنشأة</label>
+                <input type="text" class="form-control" id="Facility">
+            </div>
+
+
+            {%set Activites = [" دعاية واعلان" ,"خدمات تسويق" , " زراعة" ,"تجزئة" ," شركة تقنية" ,"تعليم" , " طاقة"
+            ,"خدمات" ," هندسة" ,"مالية" , " مواد غذائية (توزيع)" ,"مواد غذائية (مصنع)" ," حكومة" ,"خدمات طبية" , " عقار"
+            ,"غير ربحي" ," خدمات لوجيستية ونقل" ,"مطاعم" , " اتصالات" ,"أخري" ]%}
+            <div class="col-md-5 pb-3 mx-3">
+                <label for="activity" class="form-label">نوع النشاط</label>
+                <select id="activity" class="form-control" required>
+                    <option value="">ـــ الرجاء تحديد اختيار ـــ</option>
+                    {%for Activite in Activites%}
+                    <option value="{{position}}">{{Activite}}</option>
+                    {%endfor%}
+                </select>
+            </div>
+
+            {%set employees = [ "1 - 10" , "10 - 50" , "51 - 150"  , "151 - 500" , "501 - 1000"]%}
+            <div class="col-md-5 pb-3 mx-3">
+                <label for="employees" class="form-label"> عدد الموظفين</label>
+                <select id="employees" class="form-control" required>
+                    <option value="">ـــ الرجاء تحديد اختيار ـــ</option>
+                    {%for employee in employees%}
+                    <option value="{{employee}}">{{employee}}</option>
+                    {%endfor%}
+                </select>
+            </div>
+
+            {%set calling_time = ["10 ص - 12 م" , "12 م - 3 م" , "3 م - 5 م" , "أي وقت"]%}
+            <div class="col-md-5 pb-3 mx-3">
+                <label for="call-time" class="form-label"> الوقت المناسب للاتصال</label>
+                <select id="call-time" class="form-control" required>
+                    <option value="">ـــ الرجاء تحديد اختيار ـــ</option>
+                    {%for call_time in calling_time%}
+                    <option value="{{call_time}}">{{call_time}}</option>
+                    {%endfor%}
+                </select>
+            </div>
+
+            <div class="col-md-5 pb-3 mx-3">
+                <label for="accountant" class="form-label"> هل لديك محاسب؟</label>
+                <select id="accountant" class="form-control" required>
+                    <option value="">ـــ الرجاء تحديد اختيار ـــ</option>
+                    <option value="yes">نعم</option>
+                    <option value="no">لا</option>
+                </select>
+            </div>
+            <!-- empty div for design -->
+            <div class="col-md-5 pb-3 mx-3"></div>
+        </div>
+
+
+
+        <div class="col-12 text-center mt-5">
+            <button type="submit" class="btn btn-primary px-3 py-2">ارســـال</button>
+        </div>
+    </form>
+
+
+
+</div>
+<script>
+    {% include "templates/includes/contact.js" %}
+</script>
+{% endblock %}

@@ -1,0 +1,154 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-08-17 20:23:11.948286",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "hero_tab",
+  "logo",
+  "background_image",
+  "column_break_xgbl",
+  "slide_show",
+  "section_break_qfbn",
+  "images",
+  "section_break_hfeq",
+  "welcome_message",
+  "tab_2_tab",
+  "side_menu_color",
+  "nav_bar_tab",
+  "navbar_color",
+  "column_break_yrnw",
+  "show_help",
+  "center_search",
+  "squared_profile",
+  "tab_4_tab",
+  "update_ui"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "fieldname": "slide_show",
+   "fieldtype": "Check",
+   "label": "Slide Show?"
+  },
+  {
+   "depends_on": "eval:doc.slide_show",
+   "fieldname": "section_break_qfbn",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "images",
+   "fieldtype": "Table",
+   "label": "Images",
+   "options": "Theme Settings Images"
+  },
+  {
+   "fieldname": "logo",
+   "fieldtype": "Attach",
+   "label": "Logo"
+  },
+  {
+   "fieldname": "hero_tab",
+   "fieldtype": "Tab Break",
+   "label": "Login"
+  },
+  {
+   "fieldname": "tab_2_tab",
+   "fieldtype": "Tab Break",
+   "label": "Side Menu"
+  },
+  {
+   "fieldname": "column_break_xgbl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_hfeq",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "nav_bar_tab",
+   "fieldtype": "Tab Break",
+   "label": "Navbar"
+  },
+  {
+   "depends_on": "eval:!doc.slide_show",
+   "fieldname": "background_image",
+   "fieldtype": "Attach",
+   "label": "Background Image"
+  },
+  {
+   "fieldname": "side_menu_color",
+   "fieldtype": "Color",
+   "label": "Side Menu Color"
+  },
+  {
+   "fieldname": "navbar_color",
+   "fieldtype": "Color",
+   "label": "Navbar Color"
+  },
+  {
+   "fieldname": "welcome_message",
+   "fieldtype": "Long Text",
+   "label": "Welcome Message"
+  },
+  {
+   "default": "0",
+   "fieldname": "show_help",
+   "fieldtype": "Check",
+   "label": "Show Help?"
+  },
+  {
+   "fieldname": "tab_4_tab",
+   "fieldtype": "Tab Break",
+   "label": "System"
+  },
+  {
+   "default": "0",
+   "fieldname": "update_ui",
+   "fieldtype": "Check",
+   "label": "Update UI?"
+  },
+  {
+   "default": "0",
+   "fieldname": "center_search",
+   "fieldtype": "Check",
+   "label": "Center Search?"
+  },
+  {
+   "fieldname": "column_break_yrnw",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "squared_profile",
+   "fieldtype": "Check",
+   "label": "Squared Profile?"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-08-24 14:25:53.214119",
+ "modified_by": "Administrator",
+ "module": "Mini Erp",
+ "name": "Theme Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

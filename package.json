@@ -1,0 +1,19 @@
+{
+  "name": "mini_erp",
+  "version": "1.0.0",
+  "description": "mini ERP",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "cd frontend && yarn install",
+    "dev": "cd frontend && yarn dev",
+    "build": "cd frontend && yarn build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "framer-motion": "^12.23.12",
+    "tailwindcss": "4.0.0"
+  }
+}
